@@ -8,28 +8,57 @@ const ACTIONS = {
   EMERGENCY_STOP: 'EMERGENCY_STOP',
   ADD_BOOKING: 'ADD_BOOKING',
   TICK: 'TICK',
+  SHOW_TICKET_CONFIRMATION: 'SHOW_TICKET_CONFIRMATION',
+  HIDE_TICKET_CONFIRMATION: 'HIDE_TICKET_CONFIRMATION',
 };
 
 const loadState = () => {
   const saved = sessionStorage.getItem('rideAppState');
-  return saved ? JSON.parse(saved) : INITIAL_STATE;
+  if (saved) {
+    const parsedState = JSON.parse(saved);
+    // Ensure ticketConfirmation exists in loaded state
+    return {
+      ...parsedState,
+      ticketConfirmation: parsedState.ticketConfirmation || {
+        isVisible: false,
+        ticketData: null
+      }
+    };
+  }
+  return INITIAL_STATE;
 };
 
 const rideReducer = (state, action) => {
   switch (action.type) {
-    case ACTIONS.START_PARK:
+    case ACTIONS.START_PARK: {
+      const startLog = {
+        id: Date.now(),
+        msg: 'Park Operations Started - All rides are now active and accepting bookings',
+        type: 'success'
+      };
+
       return {
         ...state,
         status: 'RUNNING',
-        counters: { ...state.counters, ridesRunning: 2 }
+        counters: { ...state.counters, ridesRunning: 2 },
+        logs: [startLog, ...state.logs]
+      };
+    }
+
+    case ACTIONS.EMERGENCY_STOP: {
+      const emergencyLog = {
+        id: Date.now(),
+        msg: 'EMERGENCY STOP Activated - All rides stopped immediately for safety',
+        type: 'error'
       };
 
-    case ACTIONS.EMERGENCY_STOP:
       return {
         ...state,
         status: 'EMERGENCY',
-        counters: { ...state.counters, ridesRunning: 0 }
+        counters: { ...state.counters, ridesRunning: 0 },
+        logs: [emergencyLog, ...state.logs]
       };
+    }
 
     case ACTIONS.ADD_BOOKING: {
       const { rideId, count, name } = action.payload;
@@ -183,6 +212,26 @@ const rideReducer = (state, action) => {
       return newState;
     }
 
+    case ACTIONS.SHOW_TICKET_CONFIRMATION: {
+      return {
+        ...state,
+        ticketConfirmation: {
+          isVisible: true,
+          ticketData: action.payload
+        }
+      };
+    }
+
+    case ACTIONS.HIDE_TICKET_CONFIRMATION: {
+      return {
+        ...state,
+        ticketConfirmation: {
+          isVisible: false,
+          ticketData: null
+        }
+      };
+    }
+
     default:
       return state;
   }
@@ -212,9 +261,11 @@ export const RideProvider = ({ children }) => {
   const startPark = () => dispatch({ type: ACTIONS.START_PARK });
   const emergencyStop = () => dispatch({ type: ACTIONS.EMERGENCY_STOP });
   const addBooking = (rideId, count, name) => dispatch({ type: ACTIONS.ADD_BOOKING, payload: { rideId, count, name } });
+  const showTicketConfirmation = (ticketData) => dispatch({ type: ACTIONS.SHOW_TICKET_CONFIRMATION, payload: ticketData });
+  const hideTicketConfirmation = () => dispatch({ type: ACTIONS.HIDE_TICKET_CONFIRMATION });
 
   return (
-    <RideContext.Provider value={{ state, startPark, emergencyStop, addBooking }}>
+    <RideContext.Provider value={{ state, startPark, emergencyStop, addBooking, showTicketConfirmation, hideTicketConfirmation }}>
       {children}
     </RideContext.Provider>
   );

@@ -4,9 +4,10 @@ import { RIDES } from './config';
 import { RideCard } from './components/RideCard';
 import { BookingForm } from './components/BookingForm';
 import { BookingModal } from './components/BookingModal';
+import { TicketConfirmationPopup } from './components/TicketConfirmationPopup';
 import { ToastContainer } from './components/Toast';
 import { useToast } from './hooks/useToast';
-import { Activity, PauseOctagon, Play, ChevronDown, ChevronUp, Plus } from 'lucide-react';
+import { Activity, PauseOctagon, Play, ChevronDown, ChevronUp, Plus, Ticket } from 'lucide-react';
 
 // Live Updates Component
 const LiveUpdatesSection = ({ logs }) => {
@@ -63,9 +64,13 @@ const LiveUpdatesSection = ({ logs }) => {
                     log.type === 'error' ? 'bg-red-100 text-red-800 border border-red-200' :
                     'bg-blue-100 text-blue-800 border border-blue-200'
                   }`}>
-                    {log.type === 'success' ? 'Time Started' :
-                     log.type === 'warning' ? 'Time Started' :
-                     'Time Over'}
+                    {log.type === 'success' ? (
+                      log.msg.includes('Park Operations Started') ? 'System' :
+                      log.msg.includes('Time Over') ? 'Completed' : 'Success'
+                    ) :
+                     log.type === 'warning' ? 'Queue' :
+                     log.type === 'error' ? 'Emergency' :
+                     'Info'}
                   </div>
                 </div>
               </div>
@@ -78,7 +83,7 @@ const LiveUpdatesSection = ({ logs }) => {
 };
 
 const Dashboard = () => {
-  const { state, startPark, emergencyStop } = useRideSystem();
+  const { state, startPark, emergencyStop, showTicketConfirmation, hideTicketConfirmation } = useRideSystem();
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
   const toast = useToast();
 
@@ -104,6 +109,16 @@ const Dashboard = () => {
       duration: 2000
     });
     setIsBookingModalOpen(false);
+    
+    // Show the ticket confirmation popup
+    const ticketData = {
+      id: Date.now(),
+      rideName,
+      customerName,
+      count,
+      timestamp: new Date().toLocaleString()
+    };
+    showTicketConfirmation(ticketData);
   };
 
   return (
@@ -163,6 +178,24 @@ const Dashboard = () => {
                   EMERGENCY STOP
                 </button>
               )}
+              
+              {/* Demo Ticket Confirmation Button */}
+              <button 
+                onClick={() => {
+                  const demoTicketData = {
+                    id: Date.now(),
+                    rideName: 'Roller Coaster',
+                    customerName: 'Demo User',
+                    count: 2,
+                    timestamp: new Date().toLocaleString()
+                  };
+                  showTicketConfirmation(demoTicketData);
+                }}
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 bg-blue-100 text-blue-700 hover:bg-blue-200 focus:ring-blue-500 border border-blue-200"
+              >
+                <Ticket size={14} />
+                Demo Ticket Popup
+              </button>
             </div>
             
             {/* Last Updated Info */}
@@ -297,6 +330,13 @@ const Dashboard = () => {
         isOpen={isBookingModalOpen} 
         onClose={() => setIsBookingModalOpen(false)}
         onBookingSuccess={handleBookingSuccess}
+      />
+
+      {/* Ticket Confirmation Popup */}
+      <TicketConfirmationPopup 
+        isOpen={state.ticketConfirmation?.isVisible || false}
+        onClose={hideTicketConfirmation}
+        ticketData={state.ticketConfirmation?.ticketData}
       />
 
       {/* Toast Notifications */}

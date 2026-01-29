@@ -37,5 +37,9 @@ export const INITIAL_STATE = {
   rideStates: {
     [RIDES.ROLLER_COASTER.id]: { activeRiders: [], queue: [] },
     [RIDES.FERRIS_WHEEL.id]: { activeRiders: [], queue: [] }
+  },
+  ticketConfirmation: {
+    isVisible: false,
+    ticketData: null
   }
 };
