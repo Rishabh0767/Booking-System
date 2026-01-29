@@ -1,9 +1,8 @@
-import React, { createContext, useContext, useEffect, useReducer, useRef } from 'react';
+import { createContext, useContext, useEffect, useReducer, useRef } from 'react';
 import { RIDES, INITIAL_STATE } from '../config';
 
 const RideContext = createContext();
 
-// --- Actions ---
 const ACTIONS = {
   START_PARK: 'START_PARK',
   EMERGENCY_STOP: 'EMERGENCY_STOP',
@@ -11,13 +10,11 @@ const ACTIONS = {
   TICK: 'TICK',
 };
 
-// --- Helper: Load/Save to Session Storage ---
 const loadState = () => {
   const saved = sessionStorage.getItem('rideAppState');
   return saved ? JSON.parse(saved) : INITIAL_STATE;
 };
 
-// --- Reducer Logic ---
 const rideReducer = (state, action) => {
   switch (action.type) {
     case ACTIONS.START_PARK:
@@ -39,7 +36,7 @@ const rideReducer = (state, action) => {
       const rideConfig = Object.values(RIDES).find(r => r.id === rideId);
       const currentRideState = state.rideStates[rideId];
 
-      // Calculate current capacity
+      
       const currentLoad = currentRideState.activeRiders.reduce((sum, r) => sum + r.count, 0);
       const availableSeats = rideConfig.capacity - currentLoad;
 
@@ -47,7 +44,7 @@ const rideReducer = (state, action) => {
       let newQueue = [...currentRideState.queue];
       let logMsg = '';
 
-      // Logic: Split riders between Active and Queue
+      
       const takingSeats = Math.min(count, availableSeats); // How many fit now?
       const toQueue = count - takingSeats; // How many wait?
 
@@ -214,7 +211,7 @@ export const RideProvider = ({ children }) => {
 
   const startPark = () => dispatch({ type: ACTIONS.START_PARK });
   const emergencyStop = () => dispatch({ type: ACTIONS.EMERGENCY_STOP });
-  const addBooking = (rideId, count) => dispatch({ type: ACTIONS.ADD_BOOKING, payload: { rideId, count } });
+  const addBooking = (rideId, count, name) => dispatch({ type: ACTIONS.ADD_BOOKING, payload: { rideId, count, name } });
 
   return (
     <RideContext.Provider value={{ state, startPark, emergencyStop, addBooking }}>
@@ -223,4 +220,5 @@ export const RideProvider = ({ children }) => {
   );
 };
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const useRideSystem = () => useContext(RideContext);

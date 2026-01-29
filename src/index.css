@@ -1,7 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-body {
-  background-color: #f3f4f6; /* Light gray background */
+@layer base {
+  body {
+    @apply bg-gradient-to-br from-gray-50 to-gray-100 font-sans antialiased;
+    background-attachment: fixed;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Enhanced Seat Visualization */
+.seat {
+  @apply w-6 h-6 rounded-lg transition-all duration-300 relative cursor-pointer border-2;
+}
+
+.seat-empty {
+  @apply bg-gray-100 border-gray-300 hover:bg-gray-200 hover:border-gray-400 hover:scale-110;
+}
+
+.seat-occupied {
+  @apply bg-gradient-to-br from-blue-500 to-blue-600 border-blue-400;
+}
+
+/* Compact seat styles for sidebar */
+.seat-compact {
+  @apply w-3 h-3 rounded transition-all duration-300;
+}
+
+.seat-compact-empty {
+  @apply bg-gray-300 border border-gray-400;
+}
+
+.seat-compact-occupied {
+  @apply bg-blue-500 animate-pulse border border-blue-400;
+}
+
+/* Enhanced Animations */
+@keyframes seatPulse {
+  0%, 100% { 
+    transform: scale(1);
+  }
+  50% { 
+    transform: scale(1.05);
+  }
+}
+
+.seat-occupied {
+  animation: seatPulse 2s ease-in-out infinite;
+}
+
+/* Log Entry Animations */
+.log-entry {
+  @apply animate-fade-in;
+}
+
+.log-entry-success {
+  @apply border-l-4 border-green-500 bg-green-50/50;
+}
+
+.log-entry-warning {
+  @apply border-l-4 border-yellow-500 bg-yellow-50/50;
+}
+
+.log-entry-error {
+  @apply border-l-4 border-red-500 bg-red-50/50;
+}
+
+.log-entry-info {
+  @apply border-l-4 border-blue-500 bg-blue-50/50;
+}
+
+/* Modal Enhancements */
+.modal-overlay {
+  @apply animate-fade-in backdrop-blur-sm;
+}
+
+.modal-content {
+  @apply animate-scale-in;
+}
+
+/* Custom Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.2s ease-out;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.3s ease-out;
+}
+
+/* Scrollbar Hide */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hover Effects */
+.hover-lift {
+  @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-lg;
+}
+
+.hover-glow {
+  @apply transition-all duration-300 hover:shadow-lg;
+}
+
+.hover-scale {
+  @apply transition-transform duration-200 hover:scale-105 active:scale-95;
 }

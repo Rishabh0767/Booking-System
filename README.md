@@ -1,16 +1,53 @@
-# React + Vite
+# Amusement Park Management System
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React-based amusement park ride management system with real-time booking, queue management, live seat visualization, and operational tracking.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Real-time Ride Management**: Start/stop park operations with emergency controls
+- **Smart Booking System**: Book tickets with customer name tracking and automatic capacity management
+- **Live Seat Visualization**: Visual representation of occupied vs available seats for each ride
+  - Roller Coaster: 4x5 grid layout showing individual car seats
+  - Ferris Wheel: Circular layout with gondolas positioned around the wheel
+- **Live Operational Dashboard**: Monitor ride status, capacity, and active riders with timers
+- **Queue Management**: Automatic queue handling when rides reach capacity
+- **Event Logging**: Comprehensive activity tracking with timestamps
+- **Persistent State**: Session-based state persistence
 
-## React Compiler
+## Getting Started
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev
+```
 
-## Expanding the ESLint configuration
+## How It Works
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1. **Start the Park**: Click "START PARK RIDES" to begin operations
+2. **Book Tickets**: Enter customer name, select ride, and number of riders
+3. **Monitor Seats**: Watch the real-time seat visualization as bookings are made
+4. **Track Progress**: See ride timers and queue status
+5. **Emergency Controls**: Use emergency stop when needed
+
+## Seat Visualization
+
+- **Empty seats**: Light gray squares indicating available capacity
+- **Occupied seats**: Red squares with pulsing animation showing booked seats
+- **Real-time updates**: Seats update instantly as bookings are made and rides progress
+- **Ride-specific layouts**: Different visual representations for each ride type
+
+## Technical Details
+
+- Built with React 18 and Vite
+- Styled with Tailwind CSS
+- Uses React Context for state management
+- Session storage for persistence
+- Real-time updates with 1-second intervals
+- Animated seat status with CSS keyframes
+
+## Ride Configuration
+
+- **Roller Coaster**: 20 capacity, 3-minute duration, 4x5 seat grid
+- **Ferris Wheel**: 16 capacity, 5-minute duration, circular gondola layout
+
+Both rides support queue management, real-time capacity tracking, and live seat visualization.
